@@ -1,5 +1,7 @@
 # Why AWS Lambda
-With Heroku removing free tiers it's natural to seek free alternatives. AWS has a free tier with [generous](https://aws.amazon.com/free/) limits. Serverless setup with Lambdas is free for a year and cheap afterward. Resources are only allocated when your bot is triggered, so we need to setup a webhook. There are plenty of articles on how to do that, basically, run `curl -GET https://api.telegram.org/bot{BOT_TOKEN}}/setWebhook?url={GATEWAY_URL | FUNCTION_URL}`
+With Heroku removing free tiers it's natural to seek free alternatives. AWS has a free tier with [generous](https://aws.amazon.com/free/) limits. Serverless setup with Lambdas is free for a year and cheap afterward. Resources are only allocated when your bot is triggered, so we need to setup a webhook. There are plenty of articles on how to do that, basically, run 
+
+`curl -GET https://api.telegram.org/bot{BOT_TOKEN}}/setWebhook?url={GATEWAY_URL | FUNCTION_URL}`
 
 ## Limitations
 However, AWS Lamda currently doesn't support async invocations for Python, and with PTB v20.x we should work around that. To make it work, feel free to use the following example:
