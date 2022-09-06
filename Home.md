@@ -1,1 +1,1 @@
-Welcome to the om-random-coffee-bot wiki!
+Hosting this bot on AWS Lambda [tips](https://github.com/havebeenfitz/om-random-coffee-bot/wiki/Hosting-the-bot-on-AWS-Lambda)
