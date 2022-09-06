@@ -15,12 +15,9 @@ def lambda_handler(event, context):
     return asyncio.get_event_loop().run_until_complete(main(event, context))
 
 async def main(event, context):
-    application.add_handler(...)
-    # Add conversation, command and any other handlers
+    # Add conversation, command, and any other handlers
     
-    try:
-        logging.info('Trying process update')
-    
+    try:    
         await application.initialize()
         await application.process_update(
             Update.de_json(json.loads(event["body"]), application.bot)
@@ -37,6 +34,9 @@ async def main(event, context):
             'body': 'Failure'
         }
 ```
-Lambda setting for Code / Runtime Settings / Handler should point to {main_file}.lambda_handler, e.g. bot.lambda_handler
 
-This asyncio pattern is far from ideal as described [here](https://stackoverflow.com/questions/60455830/can-you-have-an-async-handler-in-lambda-python-3-6), but it works as expected.
+
+Lambda setting for Code / Runtime Settings / Handler should point to `{main_file}.lambda_handler`, e.g. `bot.lambda_handler`
+
+
+This `asyncio` pattern is far from ideal as described [here](https://stackoverflow.com/questions/60455830/can-you-have-an-async-handler-in-lambda-python-3-6), but it works as expected.
